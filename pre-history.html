@@ -2,325 +2,63 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/png" href="rps_small.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лор | RPS - Revolution</title>
+  <title>RPS - Revolution</title>
   <link href="https://fonts.cdnfonts.com/css/bender" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0a0a0a;
-      --secondary: #141414;
-      --dark-gray: #0f0f0f;
-      --medium-gray: #1a1a1a;
-      --light-gray: #3a3a3a;
-      --border: #3a3a3a;
-      --light: #e0e0e0;
-      --silver: #e0e0e0;
-      --gray: #888888;
-      --accent: #b5a67c;
-      --overlay: rgba(0, 0, 0, 0.7);
-      --glow: rgba(255, 255, 255, 0.1);
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Bender', Arial, sans-serif;
-      background-color: var(--primary);
-      background-image: url('bar-bg.jpg');
-      background-size: cover;
-      background-attachment: fixed;
-      background-position: center;
-      color: var(--silver);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0;
-      left: 0;
+    html, body {
       width: 100%;
       height: 100%;
-      background-image: url('vinnete_l.png');
-      background-size: cover;
-      background-position: center;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    nav, .section, footer {
-      position: relative;
-      z-index: 2;
-    }
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 1rem 5%;
+      background-color: #000000;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      backdrop-filter: blur(10px);
-      background: rgba(10, 10, 10, 0.85);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--light);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--silver);
-      text-decoration: none;
-      font-weight: 500;
-      position: relative;
-      padding: 0.3rem 0;
-      transition: all 0.3s ease;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-    .nav-links a:hover::after { width: 100%; }
-    .nav-links a.active { color: var(--accent); }
-    .nav-links a.active::after { width: 100%; }
-
-    .dropdown { position: relative; }
-    .dropdown-btn { cursor: pointer; display: flex; align-items: center; gap: 0.3rem; }
-    .dropdown-btn::after { content: '▼'; font-size: 0.8em; transition: transform 0.3s ease; display: inline-block; }
-    .dropdown:hover .dropdown-btn::after { transform: rotate(180deg); color: var(--accent); }
-
-    .dropdown-content {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      background: var(--secondary);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      min-width: 160px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-      z-index: 99;
       overflow: hidden;
+      font-family: 'Bender', Arial, sans-serif;
+    }
+
+    .btn {
       opacity: 0;
       visibility: hidden;
-      transform: translateY(10px);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .dropdown-content a {
-      display: block;
-      padding: 0.8rem 1.2rem;
-      color: var(--silver);
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease, background-color 0.2s ease, visibility 0.35s;
+      padding: 0.95rem 1.8rem;
+      background-color: #b5a67c;
+      color: #0a0a0a;
+      border-radius: 10px;
       text-decoration: none;
-      transition: background 0.3s;
-    }
-
-    .dropdown-content a:hover { background: rgba(255, 127, 0, 0.2); color: var(--accent); }
-    .dropdown:hover .dropdown-content { opacity: 1; visibility: visible; transform: translateY(0); }
-
-    .section {
-      padding: 120px 5% 60px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .lore-container {
-      width: 100%;
-      max-width: 900px;
-      background: rgba(20, 20, 20, 0.8);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 40px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-    }
-
-    .section-title {
-      margin-bottom: 30px;
-      font-size: 2rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      text-align: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 15px;
-    }
-
-    .lore-text p {
-      margin-bottom: 1.5rem;
+      font-weight: 700;
       font-size: 1.05rem;
-      color: var(--silver);
-      text-align: justify;
-    }
-
-    .lore-img {
-      display: block;
-      margin: 2.5rem auto;
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      transition: border-color 0.3s;
-    }
-
-    .lore-img:hover { border-color: var(--accent); }
-
-    .img-half { width: 60%; }
-    .img-tilt-right { transform: rotate(2deg); }
-    .img-tilt-left { transform: rotate(-2deg); }
-    .img-narrow { width: 85%; }
-
-    h2, h3 { 
-      text-align: center; 
-      margin-top: 2.5rem; 
-      margin-bottom: 1.5rem;
-    }
-    
-    h2 { font-size: 1.8rem; color: var(--light); text-transform: uppercase; }
-    h3 { font-size: 1.4rem; color: var(--accent); }
-    
-    .sub-title-normal { 
-      font-size: 1rem; 
-      margin: -20px 0 20px; 
-      color: var(--gray);
       text-align: center;
-      font-style: italic;
     }
 
-    footer {
-      padding: 2rem 5%;
-      background: rgba(10, 10, 10, 0.9);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--gray);
+    .btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
-    .footer-right:hover { color: var(--accent); text-decoration: underline; cursor: pointer; }
-
-    @media (max-width: 1024px) {
-      .lore-container { padding: 25px; }
-      .img-half, .img-narrow { width: 100%; transform: none; }
-      footer { flex-direction: column; gap: 1rem; text-align: center; }
+    .btn:hover {
+      background-color: #c7b88e;
     }
   </style>
+  <script>
+    window.location.replace('https://gm-rps.ru/pre-history');
+  </script>
 </head>
 <body>
+  <a href="https://gm-rps.ru/pre-history" class="btn" id="fallbackBtn">Перейти на новый сайт (этот не поддерживается)</a>
 
-  <nav>
-    <a href="index.html" class="nav-logo">RPS - Revolution</a>
-    <ul class="nav-links">
-      <li><a href="https://discord.com/invite/RH4RweEjzA" target="_blank">Discord-Сообщество</a></li>
-      <li><a href="updates.html">Обновления</a></li>
-      <li><a href="index.html">Начальная страница</a></li>
-      <li class="dropdown">
-        <div class="dropdown-btn">Другое</div>
-        <div class="dropdown-content">
-          <a href="pre-history.html">Лор</a>
-          <a href="rules.html">Правила</a>
-        </div>
-      </li>
-    </ul>
-  </nav>
-
-  <main class="section">
-    <div class="lore-container">
-      <div class="lore-text">
-        <h1 class="section-title">"Территория"</h1>
-        <h3>г.Канск</h3>
-
-        <p>На химическом заводе «Луч» в 1992 году произошла крупная хим.авария ставшая причиной появления - «Территории».</p>
-
-        <img src="1.png" alt="Завод Луч" class="lore-img">
-
-        <p>Эвакуация близлежащего города Канск и пригородов началась с фатальным опозданием, что привело к многочисленным жертвам. Вскоре в регион были стянуты все доступные силы для блокировки зараженных участков. Ценой огромных потерь удалось остановить распространение угрозы и выиграть время. Оставшимся спасателям удалось частично ликвидировать последствия аварии на подконтрольных территориях, но из-за больших жертв и недостатка средств и техники спасатели не решились продвигаться вглубь к эпицентру заражения и были вынуждены отступить.</p>
-
-        <p>Власти, столкнувшись с более масштабными внутренними проблемами внутри государства, решили свернуть операции. Чтобы избежать паники, инцидент постарались замять: общественность уверяли, что ситуация под контролем, а охрану периметра и число дежурных спасателей начали планомерно сокращать.</p>
-
-        <p>Однако уже через несколько недель с постов стали поступать доклады о ранее не виданных человечеству аномальных явлениях. Власти вновь проявили интерес к «Территории» и направили туда группы ученых. План по изучению «Территории» с треском провалился: первые же отряды бесследно исчезли недалеко от завода «Луч». Последующие группы постигла та же участь, причем каждая новая экспедиция пропадала всё ближе к изначальным позициям. Руководству пришлось окончательно остановить продвижение.</p>
-
-        <img src="nauka.png" alt="Ученый" class="lore-img img-tilt-left">
-
-        <p>Спустя несколько недель в населенных пунктах и местах, где раньше жили люди, начали фиксировать странное воздействие. Его симптомами были головные боли, спазмы и хроническая усталость. При длительном контакте наступала стадия потери рассудка: человек утрачивал контроль над собой, превращаясь в «гуманоидную угрозу». Недавние жертвы сохраняли примитивные рефлексы и инстинкты, но при этом проявляли крайнюю агрессию ко всему живому.</p>
-
-        <p>Ученые назвали это «Лучевым эффектом» - по названию завода «Луч» и ассоциации со словом «облучение». Некоторые же называли таких существ просто «лучевыми».</p>
-
-        <p>В это же время со стороны завода «Луч» и Канска начали появляться мутировавшие животные. Бывший домашний скот изменился до неузнаваемости: вчерашние травоядные превратились в плотоядных хищников, движимых беспричинной агрессией.</p>
-
-        <p>Ходят слухи, что эти существа обладают коллективным разумом, что отчасти объясняет их способность действовать слаженными группами. Также бытует легенда, будто на заводе скрывается группа людей, не подверженных воздействию «лучевого эффекта» и аномалий, однако никаких доказательств или предпосылок к этому не существует.</p>
-
-        <img src="zombi.png" alt="Зомби" class="lore-img">
-
-        <p>Официальные отчеты руководству, становились всё более лаконичными и тревожными. Исчезновение исследовательских групп не было случайностью.</p>
-
-        <p>Несмотря на все трудности, руководство экспедиции предприняло последнюю попытку исследования в пригороде Канска, и она увенчалась успехом. Ученые не только нашли ответы на много вопросов, но и выдвинули ряд революционных гипотез. Главным открытием стали аномальные образования — «артефакты». Их свойства противоречили законам физики и химии, что сделало их бесценными для мировой науки. В знак признания заслуг правительство профинансировало строительство мобильного бункера для экологов на болоте, где работа продолжалась непрерывно до конца года.</p>
-
-        <h1 class="section-title">Наше время</h1>
-        <h3>1993</h3>
-
-        <p>Ввиду кадрового дефицита к изучению аномальных явлений и артефактов на «Территории» привлекался широкий круг лиц. Однако из-за недостаточного уровня конспирации и несовершенной системы фильтрации кадров часть исследователей получила доступ к конфиденциальным данным. Это привело к использованию материалов в личных целях и масштабной утечке информации, имеющей мировое значение.</p>
-
-        <p>Химическая авария на «Луче» пошатнула экономическую стабильность и без того отсталого региона, вынуждая жителей покидать свои дома и искать новые способы заработка. «Территория» стала местом, куда, подобно стервятникам, устремились те, кто искал легкой наживы…</p>
-
-        <p>Новоприбывшие люди незамедлительно разделились на два лагеря;</p>
-
-        <img src="bandit.png" alt="Мародеры" class="lore-img img-half img-tilt-right">
-
-        <p>Первый - «Одиночки». Это наиболее многочисленная и разношерстная прослойка «Территории». В их рядах можно встретить кого угодно: от отчаявшихся бывших рабочих, потерявших всё, до авантюристов, жаждущих богатства. Одиночки не связаны жесткими уставами или идеологией. Их главная цель - выживание и поиск артефактов, которые можно выгодно сбыть. Для них «Территория» - это проклятое, но единственное доступное место, где можно быстро заработать на жизнь.</p>
-
-        <p>Вторые - «Мародеры». Это объединение преступников, состоящее преимущественно из лиц с криминальным прошлым. В отличие от одиночек, их методы выживания жестоки: они не гнушаются использовать людей в своих корыстных целях. Вынуждены жить обособленно в условиях постоянных внутренних конфликтов и конфликтов с другими группировками. Структура управления децентрализована: руководство осуществляется группой авторитетов.</p>
-
-        <p>Со временем бесконечные стычки между одиночками и мародерами обескровили «Территорию». В суровых условиях Канской Зоны Отчуждения выжили лишь единицы. Осознав, что этот конфликт ведет лишь к взаимному истреблению, лидеры влиятельных групп обеих группировок пошли на перемирие. Впрочем, для многих мародеров это соглашение стало лишь формальностью: они продолжали сбиваться в локальные банды и промышлять грабежами, хотя и перестали убивать одиночек без веской причины.</p>
-
-        <img src="perestrelka.png" alt="Перестрелка" class="lore-img img-narrow">
-
-        <p>«Территория» привлекла пристальное внимание министерства безопасности, был введен строгий режим информационной изоляции. На данный момент официальная версия ограничивается сведениями о химической аварии на заводе «Луч» и последующей эвакуации местного населения. Любая информация об артефактах или реальном положении дел внутри периметра тщательно скрывается, а упоминания о заводе в публичном пространстве подвергаются сильной цензуре.</p>
-
-        <p>Ученые разработали специализированное устройство связи, предназначенное для работы в условиях «Территории». Способность данного устройства позволяет работать там где обычные устройства связи превращались в бесполезный кусок пластика из-за правительственных «глушилок». Несмотря на то, что прибор функционировал исключительно в границах «Территории», его простота и надежность произвели фурор. Вскоре КПК - или, как его еще называли, ПДА или ИСУ - стал неотъемлемой частью снаряжения каждого: от мародеров до военных.</p>
-
-        <h1 class="section-title">NRP - Справка</h1>
-        <h3 style="color: var(--gray); font-size: 1.1rem; text-transform: none;">Лор писал - bostonjorge</h3>
-        <p style="text-align: center;">Месяцы / дни в реальности соответствуют месяцам / дням на сервере</p>
-        <p style="text-align: center;">Нашли ошибку, какой либо недочет?<br>Пишите - bostonjorge и volodya.isak.</p>
-        <p style="text-align: center;">Лор может изменяться/дописываться в ходе глобальных событий на сервере, тесно взаимосвязанные с лором и дальнейшей истории сервера.</p>
-
-        <h1 class="section-title" style="border: none; margin-top: 50px;">Спасибо за то что прочитали до конца!</h1>
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="footer-left">© RPS Revolution 2020 – 2026</div>
-    <div class="footer-right" onclick="window.open('https://voloduaisak.github.io/portfolio/', '_blank')">© Даниил Колунов (VoloduaIsak)</div>
-  </footer>
-
-  <script>eval('\u0064\u006f\u0063\u0075\u006d\u0065\u006e\u0074\u002e\u0061\u0064\u0064\u0045\u0076\u0065\u006e\u0074\u004c\u0069\u0073\u0074\u0065\u006e\u0065\u0072\u0028\u0027\u0044\u004f\u004d\u0043\u006f\u006e\u0074\u0065\u006e\u0074\u004c\u006f\u0061\u0064\u0065\u0064\u0027\u002c\u0020\u0028\u0029\u0020\u003d\u003e\u0020\u007b\u0020\u0063\u006f\u006e\u0073\u0074\u0020\u0063\u0075\u0072\u0072\u0065\u006e\u0074\u0050\u0061\u0074\u0068\u0020\u003d\u0020\u0077\u0069\u006e\u0064\u006f\u0077\u002e\u006c\u006f\u0063\u0061\u0074\u0069\u006f\u006e\u002e\u0070\u0061\u0074\u0068\u006e\u0061\u006d\u0065\u002e\u0073\u0070\u006c\u0069\u0074\u0028\u0022\u002f\u0022\u0029\u002e\u0070\u006f\u0070\u0028\u0029\u003b\u0020\u0063\u006f\u006e\u0073\u0074\u0020\u006e\u0061\u0076\u004c\u0069\u006e\u006b\u0073\u0020\u003d\u0020\u0064\u006f\u0063\u0075\u006d\u0065\u006e\u0074\u002e\u0071\u0075\u0065\u0072\u0079\u0053\u0065\u006c\u0065\u0063\u0074\u006f\u0072\u0041\u006c\u006c\u0028\u0027\u002e\u006e\u0061\u0076\u002d\u006c\u0069\u006e\u006b\u0073\u0020\u0061\u0027\u0029\u003b\u0020\u006e\u0061\u0076\u004c\u0069\u006e\u006b\u0073\u002e\u0066\u006f\u0072\u0045\u0061\u0063\u0068\u0028\u006c\u0069\u006e\u006b\u0020\u003d\u003e\u0020\u007b\u0020\u0063\u006f\u006e\u0073\u0074\u0020\u006c\u0069\u006e\u006b\u0050\u0061\u0074\u0068\u0020\u003d\u0020\u006c\u0069\u006e\u006b\u002e\u0067\u0065\u0074\u0041\u0074\u0074\u0072\u0069\u0062\u0075\u0074\u0065\u0028\u0027\u0068\u0072\u0065\u0066\u0027\u0029\u003b\u0020\u0069\u0066\u0020\u0028\u006c\u0069\u006e\u006b\u0050\u0061\u0074\u0068\u0020\u003d\u003d\u003d\u0020\u0063\u0075\u0072\u0072\u0065\u006e\u0074\u0050\u0061\u0074\u0068\u0020\u007c\u007c\u0020\u0028\u0063\u0075\u0072\u0072\u0065\u006e\u0074\u0050\u0061\u0074\u0068\u0020\u003d\u003d\u003d\u0020\u0022\u0022\u0020\u0026\u0026\u0020\u006c\u0069\u006e\u006b\u0050\u0061\u0074\u0068\u0020\u003d\u003d\u003d\u0020\u0022\u0069\u006e\u0064\u0065\u0078\u002e\u0068\u0074\u006d\u006c\u0022\u0029\u0029\u0020\u007b\u0020\u006c\u0069\u006e\u006b\u002e\u0063\u006c\u0061\u0073\u0073\u004c\u0069\u0073\u0074\u002e\u0061\u0064\u0064\u0028\u0027\u0061\u0063\u0074\u0069\u0076\u0065\u0027\u0029\u003b\u0020\u0069\u0066\u0020\u0028\u006c\u0069\u006e\u006b\u002e\u0063\u006c\u006f\u0073\u0065\u0073\u0074\u0028\u0027\u002e\u0064\u0072\u006f\u0070\u0064\u006f\u0077\u006e\u002d\u0063\u006f\u006e\u0074\u0065\u006e\u0074\u0027\u0029\u0029\u0020\u007b\u0020\u0063\u006f\u006e\u0073\u0074\u0020\u0064\u0072\u006f\u0070\u0064\u006f\u0077\u006e\u0042\u0074\u006e\u0020\u003d\u0020\u006c\u0069\u006e\u006b\u002e\u0063\u006c\u006f\u0073\u0065\u0073\u0074\u0028\u0027\u002e\u0064\u0072\u006f\u0070\u0064\u006f\u0077\u006e\u0027\u0029\u002e\u0071\u0075\u0065\u0072\u0079\u0053\u0065\u006c\u0065\u0063\u0074\u006f\u0072\u0028\u0027\u002e\u0064\u0072\u006f\u0070\u0064\u006f\u0077\u006e\u002d\u0062\u0074\u006e\u0027\u0029\u003b\u0020\u0064\u0072\u006f\u0070\u0064\u006f\u0077\u006e\u0042\u0074\u006e\u002e\u0073\u0074\u0079\u006c\u0065\u002e\u0063\u006f\u006c\u006f\u0072\u0020\u003d\u0020\u0027\u0076\u0061\u0072\u0028\u002d\u002d\u0061\u0063\u0063\u0065\u006e\u0074\u0029\u0027\u003b\u0020\u007d\u0020\u007d\u0020\u007d\u0029\u003b\u0020\u007d\u0029\u003b');</script>
+  <script>
+    setTimeout(() => {
+      document.getElementById('fallbackBtn').classList.add('show');
+    }, 3000);
+  </script>
 </body>
 </html>

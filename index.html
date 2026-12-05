@@ -4,22 +4,15 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" href="rps_small.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RPS - Revolution | Переезд на новый сайт</title>
+  <title>RPS - Revolution | Stalker Role-Play</title>
   <link href="https://fonts.cdnfonts.com/css/bender" rel="stylesheet">
   <style>
     :root {
       --primary: #0a0a0a;
-      --secondary: #141414;
-      --dark-gray: #0f0f0f;
-      --medium-gray: #1a1a1a;
-      --light-gray: #3a3a3a;
       --border: #3a3a3a;
       --light: #e0e0e0;
       --silver: #e0e0e0;
-      --gray: #888888;
       --accent: #b5a67c;
-      --overlay: rgba(0, 0, 0, 0.7);
-      --glow: rgba(255, 255, 255, 0.1);
     }
 
     * {
@@ -32,148 +25,26 @@
       font-family: 'Bender', Arial, sans-serif;
       background-color: var(--primary);
       color: var(--silver);
-      overflow-x: hidden;
-      line-height: 1.6;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    nav {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 100;
-      padding: 1rem 5%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      backdrop-filter: blur(10px);
-      background: rgba(10, 10, 10, 0.85);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-logo {
-      font-size: 1.4rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--light);
-      text-decoration: none;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.8rem;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--silver);
-      text-decoration: none;
-      font-weight: 500;
-      position: relative;
-      padding: 0.3rem 0;
-      transition: all 0.3s ease;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      color: var(--accent);
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      width: 100%;
-    }
-
-    .dropdown {
-      position: relative;
-    }
-
-    .dropdown-btn {
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 0.3rem;
-    }
-
-    .dropdown-btn::after {
-      content: '▼';
-      font-size: 0.8em;
-      transition: transform 0.3s ease;
-      display: inline-block;
-    }
-
-    .dropdown:hover .dropdown-btn::after {
-      transform: rotate(180deg);
-      color: var(--accent);
-    }
-
-    .dropdown-content {
-      position: absolute;
-      top: 100%;
-      right: 0;
-      background: var(--secondary);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      min-width: 160px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-      z-index: 99;
       overflow: hidden;
-      opacity: 0;
-      visibility: hidden;
-      transform: translateY(10px);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    .dropdown-content a {
-      display: block;
-      padding: 0.8rem 1.2rem;
-      color: var(--silver);
-      text-decoration: none;
-      transition: background 0.3s;
-    }
-
-    .dropdown-content a:hover {
-      background: rgba(181, 166, 124, 0.15);
-      color: var(--accent);
-    }
-
-    .dropdown:hover .dropdown-content {
-      opacity: 1;
-      visibility: visible;
-      transform: translateY(0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .hero {
-      min-height: 100vh;
       position: relative;
+      width: 100%;
+      min-height: 100vh;
       display: flex;
-      flex-direction: column;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
-      padding: 6rem 1.5rem 3rem;
+      padding: 2rem;
     }
 
     .hero-bg {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background: url('bar-bg.jpg') no-repeat center center/cover;
       z-index: 1;
       pointer-events: none;
@@ -182,10 +53,7 @@
 
     .vignette {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      inset: 0;
       background:
         radial-gradient(circle at center, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.92) 100%),
         url('vinnete.png') no-repeat center top / 100% 100%;
@@ -194,480 +62,83 @@
       user-select: none;
     }
 
-    .redirect-card {
+    .content {
       position: relative;
       z-index: 3;
+      max-width: 720px;
       width: 100%;
-      max-width: 640px;
-      background: rgba(20, 20, 20, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.5rem 2rem;
       text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
-    }
-
-    .redirect-logo {
-      max-width: 240px;
-      width: 65%;
-      height: auto;
-      margin: 0 auto 1.25rem;
-      display: block;
-    }
-
-    .redirect-badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-      border: 1px solid rgba(181, 166, 124, 0.45);
-      background: rgba(181, 166, 124, 0.08);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      margin-bottom: 1rem;
-    }
-
-    .redirect-title {
-      font-size: 1.8rem;
-      color: var(--light);
-      margin-bottom: 0.75rem;
-      line-height: 1.25;
-    }
-
-    .redirect-desc {
-      color: var(--gray);
-      font-size: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .new-url-box {
-      background: var(--dark-gray);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 0.75rem 1rem;
-      margin-bottom: 1.25rem;
-      color: var(--accent);
-      font-size: 1.05rem;
-      word-break: break-all;
-    }
-
-    .countdown-text {
-      color: var(--silver);
-      font-size: 0.95rem;
-      margin-bottom: 0.6rem;
-    }
-
-    .countdown-text span {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: var(--medium-gray);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 1.75rem;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--light));
-      transition: width 0.25s linear;
-    }
-
-    .actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
     }
 
-    .btn-primary {
+    .logo {
+      width: 100%;
+      max-width: 460px;
+      max-height: 45vh;
+      object-fit: contain;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .notice {
+      font-size: 1.5rem;
+      color: var(--light);
+      line-height: 1.4;
+    }
+
+    .btn-redirect {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 0.85rem 1.8rem;
-      border-radius: 10px;
-      background: var(--accent);
-      color: var(--primary);
+      padding: 1rem 2.4rem;
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 1.2rem;
       font-weight: 700;
-      text-decoration: none;
+      color: var(--primary);
+      background: var(--accent);
       border: 1px solid var(--accent);
+      border-radius: 10px;
+      text-decoration: none;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
     }
 
-    .btn-primary:hover {
+    .btn-redirect:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(181, 166, 124, 0.28);
       background: #c7b88e;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.85rem 1.4rem;
-      border-radius: 10px;
-      background: transparent;
-      color: var(--silver);
-      font-family: inherit;
-      font-size: 0.95rem;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .section {
-      padding: 3rem 5%;
-      max-width: 1200px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .section-title {
-      margin: 30px 0 24px;
-      font-size: 1.5rem;
-      display: flex;
-      align-items: center;
-      color: var(--light);
-    }
-
-    .section-title::after {
-      content: "";
-      flex-grow: 1;
-      height: 1px;
-      margin-left: 20px;
-      background: var(--border);
-    }
-
-    .news-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-    }
-
-    .news-card {
-      background: rgba(30, 30, 30, 0.6);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .news-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 10px 25px rgba(181, 166, 124, 0.15);
-    }
-
-    .news-header {
-      padding: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .news-body {
-      padding: 1.5rem;
-    }
-
-    .youtube-preview {
-      aspect-ratio: 16/9;
-      background: url('https://img.youtube.com/vi/jMT3ROjF0mM/maxresdefault.jpg') center/cover;
-      border-radius: 8px;
-      margin-top: 1rem;
-      cursor: pointer;
-      position: relative;
-    }
-
-    .youtube-preview::before {
-      content: '▶';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 3rem;
-      color: white;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
-      z-index: 2;
-    }
-
-    .faq {
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    .faq-item {
-      margin-bottom: 1rem;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      transition: border-color 0.3s ease;
-    }
-
-    .faq-item:hover {
-      border-color: var(--accent);
-    }
-
-    .faq-question {
-      background: rgba(30, 30, 30, 0.6);
-      padding: 1.2rem 1.5rem;
-      font-size: 1.2rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-      font-weight: 600;
-      color: var(--light);
-    }
-
-    .faq-question::after {
-      content: '+';
-      font-size: 1.5rem;
-      transition: transform 0.3s ease;
-      line-height: 1;
-    }
-
-    .faq-item.active .faq-question::after {
-      transform: rotate(45deg);
-    }
-
-    .faq-answer {
-      padding: 0 1.5rem;
-      max-height: 0;
-      overflow: hidden;
-      background: rgba(20, 20, 20, 0.5);
-      transition: max-height 0.4s ease, padding 0.4s ease;
-    }
-
-    .faq-answer p {
-      padding: 1rem 0;
-      color: var(--gray);
-    }
-
-    .faq-item.active .faq-answer {
-      max-height: 300px;
-      padding: 1rem 1.5rem;
-    }
-
-    footer {
-      margin-top: auto;
-      padding: 2rem 5%;
-      background: rgba(10, 10, 10, 0.9);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--gray);
-    }
-
-    .footer-right {
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .footer-right:hover {
-      color: var(--accent);
-      text-decoration: underline;
+      box-shadow: 0 10px 25px rgba(181, 166, 124, 0.3);
     }
 
     @media (max-width: 768px) {
-      .nav-links {
-        gap: 1rem;
-        flex-wrap: wrap;
+      .logo {
+        max-width: 300px;
       }
 
-      .redirect-card {
-        padding: 1.75rem 1.25rem;
+      .notice {
+        font-size: 1.15rem;
       }
 
-      .redirect-title {
-        font-size: 1.4rem;
-      }
-
-      footer {
-        flex-direction: column;
-        gap: 1rem;
-        text-align: center;
+      .btn-redirect {
+        width: 100%;
+        max-width: 320px;
+        font-size: 1.05rem;
       }
     }
   </style>
 </head>
 <body>
-
-  <nav>
-    <a href="#" class="nav-logo">RPS - Revolution</a>
-    <ul class="nav-links">
-      <li><a href="https://rps-revolution.fandom.com/ru/wiki/" target="_blank">Википедия</a></li>
-      <li><a href="https://discord.com/invite/RH4RweEjzA" target="_blank">Discord-Сообщество</a></li>
-      <li><a href="updates.html">Обновления</a></li>
-      <li><a href="index.html" class="active">Начальная страница</a></li>
-      <li class="dropdown">
-        <div class="dropdown-btn">Другое</div>
-        <div class="dropdown-content">
-          <a href="pre-history.html">Лор</a>
-          <a href="rules.html">Правила</a>
-        </div>
-      </li>
-    </ul>
-  </nav>
-
-  <section class="hero">
+  <main class="hero">
     <div class="hero-bg"></div>
     <div class="vignette"></div>
 
-    <div class="redirect-card">
-      <img src="RPS_logo_certer.png" alt="RPS Logo" class="redirect-logo">
-      <div class="redirect-badge">Обновление портала</div>
-      <h1 class="redirect-title">Проект переехал на новый сайт</h1>
-      <p class="redirect-desc">
-        Эта страница архивная. Актуальная информация, новости и разделы проекта доступны по новому адресу:
-      </p>
-      <div class="new-url-box" id="newSiteLabel">https://new.gm-rps.ru</div>
-      <p class="countdown-text" id="countdownText">
-        Автоматический переход через <span id="secondsLeft">4</span> сек.
-      </p>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressBar"></div>
-      </div>
-      <div class="actions">
-        <a href="https://new.gm-rps.ru" class="btn-primary" id="goNowBtn">Перейти на новый сайт</a>
-        <button type="button" class="btn-secondary" id="stayBtn">Остаться на старой странице</button>
-      </div>
+    <div class="content">
+      <img src="RPS_logo_certer.png" alt="RPS Logo" class="logo">
+      <p class="notice">Этот сайт больше не поддерживается, перейдите на новый</p>
+      <a href="https://gm-rps.ru" class="btn-redirect">Перейти на новый сайт</a>
     </div>
-  </section>
-
-  <section class="section">
-    <h2 class="section-title">НОВОСТИ</h2>
-    <div class="news-grid">
-      <div class="news-card">
-        <div class="news-header">
-          <h3>Трейлер RPS: Первый трейлер!</h3>
-        </div>
-        <div class="news-body">
-          <p>Появился первый трейлер для RPS Revolution. Эта работа была создана Марком Мальцевым, она воистину хороша.</p>
-          <div class="youtube-preview" onclick="window.open('https://www.youtube.com/watch?v=jMT3ROjF0mM', '_blank')"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <h2 class="section-title">ВОПРОСЫ / FAQ</h2>
-    <div class="faq">
-      <div class="faq-item">
-        <div class="faq-question">Что с тех.частью?</div>
-        <div class="faq-answer">
-          <p>На проекте выбрано сочетание игровых систем сравнимое с Stalker Belarus (Belarus — глобальный кооп мод на S.T.A.L.K.E.R.) и геймплейными элементами Escape From Tarkov.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Где Лор, Правила, и другое?</div>
-        <div class="faq-answer">
-          <p>В меню навигации (выше) нажмите на «Другое» → правила или лор. Так же можете заглянуть на нашу википедию, ссылка на нее так же в навигации.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Какого уровня РП придерживается сервер?</div>
-        <div class="faq-answer">
-          <p>Наш проект направлен на полный отыгрыш роли своего персонажа. Это значит, что RP-процесс стоит выше, чем правила. И хоть правила не являются идеалом, не подходят к любой конкретной ситуации, но они постоянно дополняются с оглядкой на опыт и критику, задают верное направление в выстраивании отношений между участниками проекта.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Как реализованы микротранзакции/спонсорство на сервере?</div>
-        <div class="faq-answer">
-          <p>На сервере как таких виртуальных услуг дающие значительные изменение в пользу геймплея конкретного игрока - нет и не будет, но так как проект нужно поддерживать - есть модерируемые скины и возможность купить уникальные вещи. Не волнуйтесь, такие 'хотелки' проходят модерацию.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Проект хардкорный?</div>
-        <div class="faq-answer">
-          <p>Планируется два типа игрового режима (2 отдельных сервера), для тех, кто любит по сложнее и для тех, кто пришел сюда за расслабоном. На данный момент разрабатывается первый сервер.</p>
-        </div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-question">Хочу начать игру!</div>
-        <div class="faq-answer">
-          <p>Заходите в наше Discord-Сообщество! В соответствующем канале вы найдете всю информацию.</p>
-          <p><strong>Попутного ветра, Сталкер!</strong></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <div class="footer-left">© RPS Revolution 2020 – 2026</div>
-    <div class="footer-right" onclick="window.open('https://voloduaisak.github.io/portfolio/', '_blank')">© Даниил Колунов (VoloduaIsak) (Volodya.Isak)</div>
-  </footer>
-
-  <script>
-    const NEW_SITE_URL = 'https://new.gm-rps.ru'; // <-- Замени на реальный адрес нового сайта
-    const REDIRECT_SECONDS = 4;
-
-    const goNowBtn = document.getElementById('goNowBtn');
-    const stayBtn = document.getElementById('stayBtn');
-    const newSiteLabel = document.getElementById('newSiteLabel');
-    const secondsLeftEl = document.getElementById('secondsLeft');
-    const countdownTextEl = document.getElementById('countdownText');
-    const progressBarEl = document.getElementById('progressBar');
-
-    goNowBtn.href = NEW_SITE_URL;
-    newSiteLabel.textContent = NEW_SITE_URL;
-
-    let cancelled = false;
-    const startTime = Date.now();
-    const totalMs = REDIRECT_SECONDS * 1000;
-
-    function redirectToNewSite() {
-      if (cancelled) return;
-      // location.replace не оставляет старую страницу в истории браузера при нажатии «Назад»
-      window.location.replace(NEW_SITE_URL);
-    }
-
-    const timerInterval = setInterval(() => {
-      if (cancelled) {
-        clearInterval(timerInterval);
-        return;
-      }
-
-      const elapsed = Date.now() - startTime;
-      const remainingMs = Math.max(0, totalMs - elapsed);
-      const remainingSec = Math.ceil(remainingMs / 1000);
-      const progressPct = (remainingMs / totalMs) * 100;
-
-      secondsLeftEl.textContent = String(remainingSec);
-      progressBarEl.style.width = `${progressPct}%`;
-
-      if (remainingMs <= 0) {
-        clearInterval(timerInterval);
-        redirectToNewSite();
-      }
-    }, 100);
-
-    stayBtn.addEventListener('click', () => {
-      cancelled = true;
-      clearInterval(timerInterval);
-      progressBarEl.style.width = '0%';
-      countdownTextEl.textContent = 'Автопереход отменён. Вы можете перейти вручную по кнопке выше.';
-      stayBtn.style.display = 'none';
-    });
-
-    document.querySelectorAll('.faq-question').forEach((question) => {
-      question.addEventListener('click', () => {
-        question.parentElement.classList.toggle('active');
-      });
-    });
-  </script>
+  </main>
 </body>
 </html>

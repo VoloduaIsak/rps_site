@@ -137,8 +137,25 @@
     <div class="content">
       <img src="RPS_logo_certer.png" alt="RPS Logo" class="logo">
       <p class="notice">Этот сайт больше не поддерживается, перейдите на новый</p>
-      <a href="https://gm-rps.ru" class="btn-redirect">Перейти на новый сайт</a>
+      <a href="https://gm-rps.ru" class="btn-redirect" id="redirectBtn">Перейти на новый сайт (<span id="timer">8</span>)</a>
     </div>
   </main>
+
+  <script>
+    const targetUrl = 'https://gm-rps.ru';
+    let seconds = 8;
+    const timerEl = document.getElementById('timer');
+
+    const interval = setInterval(() => {
+      seconds -= 1;
+      if (seconds <= 0) {
+        clearInterval(interval);
+        timerEl.textContent = '0';
+        window.location.href = targetUrl;
+      } else {
+        timerEl.textContent = String(seconds);
+      }
+    }, 1000);
+  </script>
 </body>
 </html>

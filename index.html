@@ -4,158 +4,39 @@
   <meta charset="UTF-8">
   <link rel="icon" type="image/png" href="rps_small.png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RPS - Revolution | Stalker Role-Play</title>
+  <title>RPS - Revolution</title>
   <link href="https://fonts.cdnfonts.com/css/bender" rel="stylesheet">
   <style>
-    :root {
-      --primary: #0a0a0a;
-      --border: #3a3a3a;
-      --light: #e0e0e0;
-      --silver: #e0e0e0;
-      --accent: #b5a67c;
-    }
-
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #000000;
+      color: #b5a67c;
       font-family: 'Bender', Arial, sans-serif;
-      background-color: var(--primary);
-      color: var(--silver);
-      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
       overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
     }
 
-    .hero {
-      position: relative;
-      width: 100%;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem;
-    }
-
-    .hero-bg {
-      position: absolute;
-      inset: 0;
-      background: url('bar-bg.jpg') no-repeat center center/cover;
-      z-index: 1;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .vignette {
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at center, rgba(10, 10, 10, 0.55) 0%, rgba(10, 10, 10, 0.92) 100%),
-        url('vinnete.png') no-repeat center top / 100% 100%;
-      z-index: 2;
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .content {
-      position: relative;
-      z-index: 3;
-      max-width: 720px;
-      width: 100%;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .logo {
-      width: 100%;
-      max-width: 460px;
-      max-height: 45vh;
-      object-fit: contain;
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .notice {
-      font-size: 1.5rem;
-      color: var(--light);
-      line-height: 1.4;
-    }
-
-    .btn-redirect {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem 2.4rem;
-      font-family: inherit;
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--primary);
-      background: var(--accent);
-      border: 1px solid var(--accent);
-      border-radius: 10px;
+    a {
+      color: inherit;
       text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .btn-redirect:hover {
-      transform: translateY(-2px);
-      background: #c7b88e;
-      box-shadow: 0 10px 25px rgba(181, 166, 124, 0.3);
-    }
-
-    @media (max-width: 768px) {
-      .logo {
-        max-width: 300px;
-      }
-
-      .notice {
-        font-size: 1.15rem;
-      }
-
-      .btn-redirect {
-        width: 100%;
-        max-width: 320px;
-        font-size: 1.05rem;
-      }
     }
   </style>
+  <script>
+    window.location.replace('https://gm-rps.ru');
+  </script>
 </head>
 <body>
-  <main class="hero">
-    <div class="hero-bg"></div>
-    <div class="vignette"></div>
-
-    <div class="content">
-      <img src="RPS_logo_certer.png" alt="RPS Logo" class="logo">
-      <p class="notice">Этот сайт больше не поддерживается, перейдите на новый</p>
-      <a href="https://gm-rps.ru" class="btn-redirect" id="redirectBtn">Перейти на новый сайт (<span id="timer">8</span>)</a>
-    </div>
-  </main>
-
-  <script>
-    const targetUrl = 'https://gm-rps.ru';
-    let seconds = 8;
-    const timerEl = document.getElementById('timer');
-
-    const interval = setInterval(() => {
-      seconds -= 1;
-      if (seconds <= 0) {
-        clearInterval(interval);
-        timerEl.textContent = '0';
-        window.location.href = targetUrl;
-      } else {
-        timerEl.textContent = String(seconds);
-      }
-    }, 1000);
-  </script>
+  <noscript>
+    <a href="https://gm-rps.ru">Перейти на https://gm-rps.ru</a>
+  </noscript>
 </body>
 </html>
